@@ -1,0 +1,31 @@
+# Playbook for the AAP job template. It finds a server by its Name tag, so
+# running it again does not create a second one.
+- name: Create an EC2 Linux server
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    # Newest Amazon Linux 2023 image for x86 instance types.
+    ami_parameter: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  tasks:
+    - name: Create the server if it does not exist
+      amazon.aws.ec2_instance:
+        name: "{{ ec2_name }}"
+        instance_type: "{{ ec2_type }}"
+        key_name: "{{ key_name }}"
+        region: "{{ region }}"
+        image_id: "{{ lookup('amazon.aws.ssm_parameter', ami_parameter, region=region) }}"
+        state: running
+        # Match on the name only. By default the module also matches the image ID,
+        # so a newer image would lead to a second server.
+        filters:
+          "tag:Name": "{{ ec2_name }}"
+          instance-state-name: [pending, running, stopping, stopped]
+        tags:
+          ManagedBy: aap
+      register: ec2
+
+    - name: Show the server
+      ansible.builtin.debug:
+        msg: "{{ ec2.instances | map(attribute='instance_id') | list }}"
