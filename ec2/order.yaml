@@ -14,7 +14,7 @@ spec:
     jobTemplateId: 0            # CHANGE: ID from .../job-template/<ID>/details
     extraVars:
       ec2_name: web-01
-      ec2_type: t3.micro
+      ec2_type: t2.micro
       key_name: my-key          # CHANGE: existing EC2 key pair in the region
       region: ap-south-1
     triggers:
