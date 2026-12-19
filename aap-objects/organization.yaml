@@ -10,3 +10,16 @@ spec:
   forProvider:
     name: Team-A                # name in AAP
     description: Created from Argo CD
+ #####
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: Organization
+metadata:
+  name: team-b                 # name in Kubernetes
+  namespace: aap-objects
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+  forProvider:
+    name: Team-B                # name in AAP
+    description: Created from Argo CD
