@@ -1,0 +1,12 @@
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: user
+metadata:
+  name: satish                  # name in Kubernetes
+  namespace: aap-objects
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+  forProvider:
+    name: satish                # name in AAP
+    description: Created from Argo CD
