@@ -1,5 +1,5 @@
 apiVersion: native.aap.m.crossplane.io/v1alpha1
-kind: user
+kind: users
 metadata:
   name: satish                  # name in Kubernetes
   namespace: aap-objects
