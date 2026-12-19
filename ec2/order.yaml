@@ -4,7 +4,7 @@
 apiVersion: native.aap.m.crossplane.io/v1alpha1
 kind: JobRun
 metadata:
-  name: web-01
+  name: web-05
   namespace: ec2-orders
 spec:
   providerConfigRef:
@@ -13,9 +13,9 @@ spec:
   forProvider:
     jobTemplateId: 0            # CHANGE: ID from .../job-template/<ID>/details
     extraVars:
-      ec2_name: web-01
-      ec2_type: t2.micro
-      key_name: my-key          # CHANGE: existing EC2 key pair in the region
+      ec2_name: web-05
+      ec2_type: t3.micro
+      key_name: AAP          # CHANGE: existing EC2 key pair in the region
       region: ap-south-1
     triggers:
       run: "1"                  # change to "2" to run the job again
