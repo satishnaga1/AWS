@@ -1,12 +1,32 @@
 apiVersion: native.aap.m.crossplane.io/v1alpha1
-kind: users
+kind: User
 metadata:
-  name: satish                  # name in Kubernetes
+  name: satish
   namespace: aap-objects
 spec:
-  providerConfigRef:
-    kind: ClusterProviderConfig
-    name: default
   forProvider:
-    name: satish                # name in AAP
-    description: Created from Argo CD
+    username: satish
+    passwordSecretRef:             # password stays in Kubernetes
+      name: satish-password
+      key: password
+---
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: Team
+metadata:
+  name: devops
+  namespace: aap-objects
+spec:
+  forProvider:
+    name: DevOps
+    organization: Team-A
+---
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: RoleAssignment               # who gets which role
+metadata:
+  name: satish-devops
+  namespace: aap-objects
+spec:
+  forProvider:
+    role: Team Member
+    user: satish
+    team: DevOps
