@@ -1,0 +1,12 @@
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: Organization
+metadata:
+  name: team-a                  # name in Kubernetes
+  namespace: aap-objects
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+  forProvider:
+    name: Team-A                # name in AAP
+    description: Created from Argo CD
