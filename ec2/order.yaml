@@ -11,7 +11,7 @@ spec:
     kind: ClusterProviderConfig
     name: default
   forProvider:
-    jobTemplateId: 10          # CHANGE: ID from .../job-template/<ID>/details
+    jobTemplateId: 14          # CHANGE: ID from .../job-template/<ID>/details
     extraVars:
       ec2_name: web-05
       ec2_type: t3.micro
