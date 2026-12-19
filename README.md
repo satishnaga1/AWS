@@ -2,6 +2,8 @@
 
 `ec2/order.yaml` in Git -> Argo CD -> Crossplane `JobRun` -> AAP job template -> EC2 server
 
+Setting up from nothing? Follow [docs/INSTALL.md](docs/INSTALL.md), step by step.
+
 | File | Purpose |
 | --- | --- |
 | `ec2/order.yaml` | The servers to create: template ID, name, type, key |
