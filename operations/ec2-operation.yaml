@@ -1,0 +1,16 @@
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: JobRun
+metadata:
+  name: ec2-operation
+  namespace: ec2-operations
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+  forProvider:
+    jobTemplateId: 12                     # example: ID of EC2-Operations
+    extraVars:
+      operation: stop                     # start, stop or restart
+      instance_id: i-0addde14d4ca8ed1f  # the server
+    triggers:
+      run: "1"                            # change this every time
