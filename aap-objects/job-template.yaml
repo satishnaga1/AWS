@@ -1,0 +1,19 @@
+apiVersion: native.aap.m.crossplane.io/v1alpha1
+kind: JobTemplate
+metadata:
+  name: ec2-restart                  # name in Kubernetes
+  namespace: aap-objects
+spec:
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+  forProvider:
+    name: EC2-Restart                # name in AAP, must be new
+    description: Created from Argo CD
+    organization: Default
+    project: EC2-Operations          # must already exist in AAP
+    playbook: playbooks/ec2-operations.yml
+    inventory: Demo Inventory
+    credentials: [AWS-AAP-Credential]
+    executionEnvironment: Default execution environment
+    askVariablesOnLaunch: true       # "Prompt on launch" for variables
