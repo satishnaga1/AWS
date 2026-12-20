@@ -11,10 +11,11 @@ spec:
     kind: ClusterProviderConfig
     name: default
   forProvider:
-    jobTemplateId: 12         # CHANGE: ID from .../job-template/<ID>/details
+    jobTemplateId: 10        # CHANGE: ID from .../job-template/<ID>/details
     extraVars:
       ec2_name: web-05
-      
-      instance_id: i-0c42c7a7d19c10477         # CHANGE: existing EC2 key pair in the region
+      ec2_type: t3.micro
+      key_name: AAP          # CHANGE: existing EC2 key pair in the region
+      region: ap-south-1        # CHANGE: existing EC2 key pair in the region
     triggers:
       run: "1"                  # change to "2" to run the job again
