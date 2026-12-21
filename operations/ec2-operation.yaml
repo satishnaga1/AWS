@@ -11,6 +11,6 @@ spec:
     jobTemplateId: 12                     # example: ID of EC2-Operations
     extraVars:
       operation: stop                  # start, stop or restart
-      instance_id: i-0738ba6776a49cab7  # the server
+      instance_id: i-07ec0b2573df4e2b7  # the server
     triggers:
       run: "2"                            # change this every time
